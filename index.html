@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Almacén del Chef</title>
+
+    <style>
+        /* --- Reseteo Básico y Fuentes --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* --- Contenedor Principal --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 1. Encabezado (Header) --- */
+        header {
+            background-color: #6a1a2a;
+            /* Bordó principal */
+            color: white;
+            padding: 15px 0;
+            border-bottom: 3px solid #500010;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 45px;
+            /* Ajusta el tamaño de tu logo si es necesario */
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        /* --- Menú de Navegación --- */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            border-bottom-color: white;
+        }
+
+        /* --- Iconos del Header --- */
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icons .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0;
+            /* Quitar padding por defecto del botón */
+        }
+
+        .header-icons .search-btn {
+            background-color: #819c76;
+            /* Tono verde */
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-icons svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* --- 2. Sección Principal (Hero) --- */
+        #hero {
+            padding: 40px 0;
+        }
+
+        .hero-content {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            overflow: hidden;
+            padding: 80px 60px;
+            color: white;
+        }
+
+        .hero-content h2 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            max-width: 500px;
+            color: white;
+            /* Asegurar que el título sea blanco en el hero */
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 450px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-bordo {
+            background-color: #b04b4b;
+            /* Bordó más claro para botón */
+            color: white;
+        }
+
+        .btn-icon {
+            background-color: #819c76;
+            /* Verde */
+            color: white;
+            width: 45px;
+            height: 45px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+
+        /* --- 3. Sección de Productos --- */
+        #productos {
+            padding: 20px 0 60px 0;
+        }
+
+        #productos h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card-producto {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding: 20px;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .card-producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-producto img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .card-producto h4 {
+            font-size: 1.1rem;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .card-producto .sku {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 15px;
+            display: block;
+            /* Para que ocupe su propia línea */
+        }
+
+        .btn-naranja {
+            background-color: #d97d4a;
+            /* Naranja/marrón */
+            color: white;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            /* Para que no ocupe todo el ancho */
+            margin-top: 10px;
+        }
+
+        /* --- 4. Sección de Contacto y Mapa --- */
+        #contacto {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        #contacto h2 {
+            font-size: 2.2rem;
+            color: #6a1a2a;
+            /* Bordó principal */
+            margin-bottom: 30px;
+        }
+
+        .contacto-container {
+            display: flex;
+            flex-wrap: wrap;
+            /* Permite que los elementos se envuelvan en pantallas pequeñas */
+            gap: 40px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .form-contacto,
+        .mapa-ubicacion {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            flex: 1;
+            /* Para que ocupe espacio equitativo */
+            min-width: 300px;
+            /* Ancho mínimo para cada columna */
+        }
+
+        .form-contacto h3,
+        .mapa-ubicacion h3 {
+            color: #6a1a2a;
+            /* Bordó */
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-contacto label {
+            display: block;
+            /* Cada label en su propia línea */
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-contacto input[type="text"],
+        .form-contacto input[type="email"],
+        .form-contacto textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-contacto input[type="text"]:focus,
+        .form-contacto input[type="email"]:focus,
+        .form-contacto textarea:focus {
+            border-color: #b04b4b;
+            /* Bordó al enfocar */
+            outline: none;
+        }
+
+        .form-contacto textarea {
+            resize: vertical;
+            /* Permite redimensionar verticalmente */
+            min-height: 100px;
+        }
+
+        .form-contacto button[type="submit"] {
+            background-color: #b04b4b;
+            /* Bordó */
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form-contacto button[type="submit"]:hover {
+            background-color: #8d3a3a;
+            /* Bordó más oscuro al pasar el mouse */
+        }
+
+        .mapa-ubicacion iframe {
+            width: 100%;
+            height: 400px;
+            /* Altura del mapa */
+            border: 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- 5. Pie de Página (Footer) --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #e0e0e0;
+            color: #555;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Adaptación a Móviles (Responsive) --- */
+        @media (max-width: 900px) {
+            .grid-productos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                display: none;
+                /* Ocultamos el menú en móvil por simplificación */
+            }
+
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-icons {
+                /* Para un proyecto simple, ocultamos los íconos también */
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-productos {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                padding: 40px 30px;
+            }
+
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .contacto-container {
+                flex-direction: column;
+                /* Apilar formulario y mapa en móvil */
+            }
+
+            .form-contacto,
+            .mapa-ubicacion {
+                min-width: unset;
+                /* Quitar min-width en móvil */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+
+            <a href="index.html" class="logo" style="text-decoration: none; color: white;">
+                <img src="logo cocina.png" alt="Logo El Almacén del Chef">
+                <h1>El Almacén del Chef</h1>
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <button class="icon-btn">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
+                </button>
+                <button class="icon-btn search-btn">
+                    <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="hero">
+            <div class="hero-content">
+                <h2>Equipa tu Pasión Culinaria</h2>
+                <p>Descubre nuestra selección premium de artículos de cocina.</p>
+                <div class="hero-buttons">
+                    <a href="#productos" class="btn btn-bordo">Explora la Colección</a>
+                    <a href="#" class="btn btn-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M17.713 5.332A.75.75 0 0017 5h-2.165a5.523 5.523 0 00-10.66 0H2a.75.75 0 00-.713.332 4.002 4.002 0 00-.81 5.422A.75.75 0 001.25 11h.06l-.003.004a.75.75 0 00.74 1.05l.003-.004h15.9l.003.004a.75.75 0 00.74-1.05l-.003-.004h.06a.75.75 0 00.774-.246 4.002 4.002 0 00-.81-5.422zM8.75 6.5a4.023 4.023 0 017.91 1.037.75.75 0 00.738.663h1.018A2.502 2.502 0 0119.5 9.75c0 .39-.092.76-.255 1.085l-.001.002H.756L.755 9.75A2.502 2.502 0 013.273 8.2h1.018a.75.75 0 00.738-.663A4.023 4.023 0 018.75 6.5z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="productos">
+            <h3>Productos Destacados</h3>
+
+            <div class="grid-productos">
+                <article class="card-producto">
+                    <img src="sarten de hierro.jpeg" alt="Sartén de hierro">
+                    <h4>Sartén de Hierro</h4>
+                    <span class="sku">SKU: SCC590</span>
+                    <a href="#" class="btn btn-naranja">Añadir al Carrito</a>
+                </article>
+
+                <article class="card-producto">
+                    <img src="sarten antiadherente.jpeg" alt="Sartén antiadherente">
+                    <h4>Sartén Antiadherente</h4>
+                    <span class="sku">SKU: SCC591</span>
+                    <a href="#" class="btn btn-naranja">Añadir al Carrito</a>
+                </article>
+
+                <article class="card-producto">
+                    <img src="set de cuchillos.jpeg" alt="Set de cuchillos">
+                    <h4>Set de Cuchillos</h4>
+                    <span class="sku">SKU: SCC592</span>
+                    <a href="#" class="btn btn-naranja">Añadir al Carrito</a>
+                </article>
+
+                <article class="card-producto">
+                    <img src="batidora de pie.jpeg" alt="Batidora de pie">
+                    <h4>Batidora de Pie</h4>
+                    <span class="sku">SKU: SCC593</span>
+                    <a href="#" class="btn btn-naranja">Añadir al Carrito</a>
+                </article>
+
+                <article class="card-producto">
+                    <img src="sarten wok.jpeg" Sartén Wok">
+                    <h4>Sartén Wok</h4>
+                    <span class="sku">SKU: SCC594</span>
+                    <a href="#" class="btn btn-naranja">Añadir al Carrito</a>
+                </article>
+
+                <article class="card-producto">
+                    <img src="batidora de mano.jpeg" alt="Batidora de mano">
+                    <h4>Batidora de Mano</h4>
+                    <span class="sku">SKU: SCC550</span>
+                    <a href="#" class="btn btn-naranja">Añadir al Carrito</a>
+                </article>
+
+                <article class="card-producto">
+                    <img src="clasico.jpeg" alt="Batidora clásica">
+                    <h4>Batidora Clásica</h4>
+                    <span class="sku">SKU: SCC595</span>
+                    <a href="#" class="btn btn-naranja">Añadir al Carrito</a>
+                </article>
+
+                <article class="card-producto">
+                    <img src="pro.jpeg" alt="Batidora Pro">
+                    <h4>Batidora Pro</h4>
+                    <span class="sku">SKU: SCC596</span>
+                    <a href="#" class="btn btn-naranja">Añadir al Carrito</a>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto y Ubicación</h2>
+
+            <div class="contacto-container">
+
+                <div class="form-contacto">
+                    <h3>Envíanos un mensaje</h3>
+                    <form action="enviar.php" method="POST">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" required>
+
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="mensaje">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+
+                <div class="mapa-container">
+                    <h3>Nuestra Ubicación</h3>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3570.62121764307!2d-54.9575839849646!3d-26.81231608303049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f7f6f1a8c0d1e1%3A0xe8f0f0c05a180f2d!2sEpet%20N%C2%BA49!5e0!3m2!1ses!2sar!4v1731520194884!5m2!1ses!2sar"
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2025 El Almacén del Chef. Todos los derechos reservados.</p>
+        <p>Sitio web creado para el proyecto integrador E.P.E.T. N.º 49.</p>
+    </footer>
+
+</body>
+
+</html>
